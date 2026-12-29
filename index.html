@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Rings Software</title>
+<meta name="description" content="Software that runs the circus, from the first rehearsal to the last truck out of the lot.">
+<style>
+@font-face{font-family:Rye;src:url(assets/rye.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/figtree.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--red:#b5122f;--deep:#6b0a1f;--gold:#f7c928;--cream:#fff4de;--ink:#24172b;--blue:#1d4e9e}
+*{box-sizing:border-box;min-width:0;margin:0}html{-webkit-text-size-adjust:100%}
+body{font:17px/1.55 Figtree,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);overflow-x:clip}
+h1,h2,h3{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,58px);color:var(--red)}h2{font-size:clamp(28px,4vw,44px);color:var(--red)}h3{font-size:23px}
+a{color:var(--red)}p{text-wrap:pretty}
+.pad{padding:clamp(40px,6vw,84px) max(16px,calc(50vw - 590px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:2px solid #3a0512;border-radius:10px;background:var(--red);color:#fff;font:700 17px Figtree,sans-serif;text-decoration:none;cursor:pointer;box-shadow:inset 0 2px 0 #ffffff55,0 4px 0 #3a0512}
+.btn.gold{background:var(--gold);color:var(--ink)}.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff55,0 1px 0 #3a0512}
+:focus-visible{outline:3px solid #0b63ff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:14px}[hidden]{display:none!important}canvas{display:block}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);position:relative;z-index:2}
+.bulbs{height:22px;background:radial-gradient(circle,#fff3b8 0 3px,#f7c928 4px 5px,#f7c92840 6px 8px,#0000 9px) 0 0/28px 22px}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:2px max(16px,calc(50vw - 590px)) 10px}
+nav a{color:var(--cream);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+nav>a{font:400 22px Rye,serif;color:var(--gold)}nav div{display:flex;gap:clamp(16px,3vw,30px)}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--gold)}
+@media(max-width:480px){nav>a{font-size:18px}nav div{gap:13px}nav div a{font-size:15px}nav{gap:0 10px}}
+.scallop{height:22px;background:radial-gradient(circle at 50% 0,var(--deep) 0 17px,var(--gold) 17.5px 20px,#0000 20.5px) 50% 0/40px 22px;position:absolute;left:0;right:0;top:100%}
+</style>
+<header class="top"><div class="bulbs"></div><nav aria-label="Main"><a href="#home">Three Rings</a><div><a href="#offerings">Offerings</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav><div class="scallop"></div></header>
+
+<style>
+.hero{position:relative;height:clamp(560px,86vh,840px);background:#1d4e9e;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.sign{position:absolute;left:0;right:0;top:clamp(36px,4.6vh,60px);text-align:center;padding:0 16px;pointer-events:none}
+.sign h1{font-size:clamp(46px,7vw,92px);line-height:.98;color:#fff4de;-webkit-text-stroke:.14em var(--deep);paint-order:stroke fill;filter:drop-shadow(0 5px 0 #3a0512)}
+.sign p{display:inline-block;margin-top:16px;padding:6px 22px;background:var(--gold);color:var(--ink);font-weight:800;font-size:clamp(17px,2vw,21px);border:2px solid #3a0512;border-radius:6px;box-shadow:0 4px 0 #3a0512}
+.ctl{min-height:50px;padding:0 6px;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:5px;font:700 17px Figtree,sans-serif;cursor:pointer}
+.pitch{background:var(--red);color:#fff;border-top:6px solid var(--gold);border-bottom:6px solid var(--gold);padding-block:clamp(30px,4vw,50px)}
+.pitch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 50px}
+.pitch p{font-size:clamp(20px,2.5vw,27px);line-height:1.35;flex:1 1 440px;font-weight:500}.pitch .btn:not(.gold){background:#fff4de;color:var(--ink)}
+</style>
+<main>
+<section data-v="home">
+<div class="hero"><canvas id="parade" role="img" aria-label="Pixel-art parade of a ringmaster, tiger, elephant rider, juggling clown and strongman passing the big top"></canvas>
+<div class="sign"><h1>Three Rings Software</h1><p>Three Rings, One Codebase</p></div></div>
+<div class="pitch pad"><p>Software that runs the circus, from the first rehearsal to the last truck out of the lot.</p><div class="row"><a class="btn" href="#offerings">See what we build</a><button class="btn gold" id="play" type="button">Play the parade march</button><button class="ctl" id="run" type="button">Pause the parade</button></div></div>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 60px;margin-bottom:34px}.head p{max-width:46ch}
+.acts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.act{grid-column:span 2;background:#fff;border:2px solid #3a0512;border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:0 6px 0 #3a0512;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.act:nth-child(n+4){grid-column:span 3}.act:hover{transform:translateY(-4px);box-shadow:0 10px 0 #3a0512}
+.act canvas{width:100%;height:230px;border-bottom:2px solid #3a0512}
+.act div{padding:20px 22px 22px;border-top:4px solid var(--gold);flex:1;display:flex;flex-direction:column}
+.act h3{color:var(--red)}.act p{margin:8px 0 14px;flex:1}.act b{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.act,.act:nth-child(n+4){grid-column:span 3}.act:last-child{grid-column:span 6}}
+@media(max-width:640px){.act,.act:nth-child(n+4),.act:last-child{grid-column:span 6}}
+.day{background:var(--blue);color:#fff;background-image:repeating-conic-gradient(from 0deg at 50% 118%,#ffffff12 0 6deg,#0000 6deg 12deg)}.day h2{color:var(--gold)}
+.day ol{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--gold)}
+.day li{position:relative;padding:28px 26px 0 0}.day li::before{content:"";position:absolute;top:-13px;left:0;width:22px;height:22px;border-radius:50%;background:#fff3b8;border:4px solid var(--gold);box-shadow:0 0 18px #f7c928}
+.day h3{margin-bottom:8px}
+@media(max-width:760px){.day ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--gold);margin-left:10px}.day li{padding:0 0 30px 30px}.day li::before{left:-13px;top:2px}}
+</style>
+<div class="pad"><div class="head"><h2>Five acts, one platform</h2><p>Each one stands alone. Together they share the same code and the same calendar, so nobody works from an old list.</p></div><div class="acts" data-acts></div></div>
+<div class="day pad"><h2>A week on the road</h2><ol><li><h3>Book the town</h3><p>Legal services keeps the venue contract and permits in order.</p></li><li><h3>Move the show</h3><p>Crew and logistics lines up people, trucks and arrival times.</p></li><li><h3>Settle the animals</h3><p>Feeding times and vet checks carry on, whatever the zip code.</p></li><li><h3>Raise the curtain</h3><p>Every act knows its ring and its time. If a ball drops, it gets logged and fixed.</p></li></ol></div>
+</section>
+
+<section data-v="offerings" hidden><div class="pad"><div class="head"><h1>Offerings</h1><p>Pick the acts your show needs. Every one runs on the same codebase, so adding another later is easy.</p></div><div class="acts" data-acts></div></div></section>
+<div id="details"></div>
+
+<style>
+.banner{height:clamp(270px,42vw,430px);background:#1d4e9e;overflow:hidden;border-bottom:6px solid var(--gold)}.banner canvas{width:100%;height:100%}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}.two h1{margin-bottom:16px}
+.lead{font-size:21px;line-height:1.45}.two p+p{margin-top:14px}.two .row{margin-top:26px}
+.bill{background:#fff;border:2px solid #3a0512;border-radius:14px;box-shadow:0 6px 0 #3a0512;list-style:none;padding:8px 26px}
+.bill li{padding:18px 0 18px 38px;position:relative;font-weight:500;font-size:18px;line-height:1.4}.bill li+li{border-top:2px dashed #e3cfa8}
+.bill li::before{content:"";position:absolute;left:0;top:19px;width:24px;height:24px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}.doors div{background:#fff;border:2px solid #3a0512;border-top:12px solid var(--red);border-radius:14px;padding:22px;box-shadow:0 6px 0 #3a0512}.doors h3{color:var(--red);margin-bottom:8px}
+.note{margin-top:30px;border-left:0;font-size:16px}.list{padding-left:20px;margin-top:18px}.list li{margin:10px 0}
+@media(max-width:760px){.two,.doors{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-v="about" hidden><div class="banner"><canvas data-walk="elephant_rider"></canvas></div><div class="pad two"><div><h1>About us</h1><p class="lead">Three Rings Software is a 50-person shop that builds, ships and hosts its own software for circuses on the road.</p><p>A touring show moves people, animals and rigging every few days. We make the tools that keep it all in step, and we run them ourselves so that a show can depend on them.</p><div class="row"><a class="btn" href="#offerings">See what we build</a><a class="btn gold" href="#contact">Contact us</a></div></div><ul class="bill"><li>One codebase behind all five offerings</li><li>Built, released and hosted by our own team</li><li>Made for shows that change towns every week</li></ul></div></section>
+<section data-v="contact" hidden><div class="banner"><canvas data-walk="ringmaster"></canvas></div><div class="pad"><h1>Contact</h1><p class="lead" style="margin-top:14px">Tell us about your show and we'll find the right person.</p><div class="doors"><div><h3>Box office</h3><p>New customers and demos</p></div><div><h3>Stage door</h3><p>Help for shows already using our software</p></div><div><h3>Front of house</h3><p>Press, careers and everything else</p></div></div></div></section>
+<section data-v="credits" hidden><div class="pad"><h1>Credits</h1><ul class="list"><li>Parade march: an original tune, played with instrument recordings from <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a>.</li><li>Lettering: Rye and Figtree, both open fonts.</li></ul></div></section>
+</main>
+
+<style>
+footer{background:var(--deep);color:var(--cream);text-align:center;border-top:6px solid var(--gold);padding:34px max(16px,calc(50vw - 420px)) 38px}
+footer p{font-size:18px;font-weight:600;line-height:1.45}footer a{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+</style>
+<footer><p>Three Rings Software is a fictional company. It was created for the CIRCUS 2027 student cybersecurity competition.</p><a href="#credits">Credits</a></footer>
+
+<script>
+{
+const SPR={"ringmaster": {"w": 253, "h": 304, "n": 24, "c": 8, "ms": 80}, "tiger": {"w": 388, "h": 264, "n": 24, "c": 8, "ms": 29}, "elephant_rider": {"w": 491, "h": 480, "n": 32, "c": 8, "ms": 30}, "juggler_clown": {"w": 290, "h": 480, "n": 40, "c": 8, "ms": 100}, "strongman": {"w": 254, "h": 384, "n": 24, "c": 8, "ms": 80}};
+const acts=[
+['scheduling','Performance scheduling','ringmaster','Every act, every ring, every showtime.','The whole season on one calendar, from the opening parade to the final bow.','Build a show act by act, then move things around without phoning half the company.',['See clashes before they happen','Crew see a new time as soon as it changes','Tour stops and showtimes on one calendar']],
+['animal-care','Animal and vet care','tiger','Feeding, checkups and care notes, all together.','Handlers and vets work from the same record.','Nobody has to guess who fed the tiger, and care notes follow each animal from town to town.',['Feeding schedules for every animal','Vet visits and care history in one place','Notes that handlers and vets both see']],
+['crew-logistics','Crew and logistics','elephant_rider','People, trucks and tour stops on the move.','Moving a circus is a heavy lift. We keep the crew and the route in step.','Plan the drive, the setup and the teardown, and give everyone the same version of the plan.',['Crew assignments for every stop','Arrival, setup and teardown times','One route that everyone can check']],
+['incidents','Incident management','juggler_clown','For the day somebody drops a ball.','When something goes wrong, write it down once and see it through.','A torn rope or a missing prop gets a report, an owner and an ending.',['Quick reports from anywhere on the lot','A clear owner for each follow-up','A history to learn from next season']],
+['legal','Legal services','strongman','Contracts and permits, handled with muscle.','Venues, permits and performer contracts, kept in order.','The fine print stays together, so the right page turns up when a venue asks for it.',['Contracts organized by matter','Letters and documents kept together','Key dates in plain sight']]];
+const $=i=>document.getElementById(i);
+document.querySelectorAll('[data-acts]').forEach(e=>e.innerHTML=acts.map(a=>`<a class="act" href="#${a[0]}"><canvas data-walk="${a[2]}" data-small></canvas><div><h3>${a[1]}</h3><p>${a[3]}</p><b>Look inside</b></div></a>`).join(''));
+$('details').innerHTML=acts.map((a,i)=>{const n=acts[(i+1)%5];return `<section data-v="${a[0]}" hidden><div class="banner"><canvas data-walk="${a[2]}"></canvas></div><div class="pad two"><div><h1>${a[1]}</h1><p class="lead">${a[4]}</p><p>${a[5]}</p><div class="row"><a class="btn" href="#contact">Get in touch</a><a class="btn gold" href="#${n[0]}">Next: ${n[1]}</a></div></div><ul class="bill">${a[6].map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`}).join('');
+
+// pictures
+const load=n=>{const i=new Image();i.onload=()=>dirty=true;i.src=`assets/${n}.webp`;return i};
+let dirty=true;const bg=load('fairground');for(const n in SPR)SPR[n].img=load(n);
+const ok=i=>i.complete&&i.naturalWidth>0,BW=1920,BH=1000,U=.8; // U: sprite sheets are 80% of world size
+const put=(c,n,t,x,y,k)=>{const s=SPR[n];if(!ok(s.img))return;const f=Math.floor(t*1000/s.ms)%s.n;
+ if(n!=='tiger'){c.fillStyle='rgba(70,25,20,.28)';c.beginPath();c.ellipse(x+s.w*k/2,y-2*k,s.w*k*.36,9*k,0,0,7);c.fill()}
+ c.drawImage(s.img,f%s.c*s.w,Math.floor(f/s.c)*s.h,s.w,s.h,x,y-s.h*k,s.w*k,s.h*k)};
+const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';return[c,w,h]};
+const world=(c,w,h,s,off)=>{c.fillStyle='#1d4e9e';c.fillRect(0,0,w,h);if(!ok(bg))return;const W=BW*s,H=BH*s;let x=(w-W)/2-off;x=((x%W)+W)%W-W;for(;x<w;x+=W)c.drawImage(bg,Math.floor(x),h-H,Math.ceil(W)+1,H)};
+const line=['strongman','juggler_clown','elephant_rider','tiger','ringmaster'],GAP=90,TOT=line.reduce((a,n)=>a+SPR[n].w+GAP,0),SP=170*U;
+const bits=Array.from({length:46},(_,i)=>({x:Math.random(),y:Math.random(),v:.05+Math.random()*.06,p:Math.random()*7,c:['#f7c928','#e0304e','#fff4de','#7b3fa6','#38b6c9'][i%5]}));
+const hero=$('parade');let spots=[];
+const parade=t=>{const z=fit(hero);if(!z)return;const[c,w,h]=z,s=Math.max(w/BW,Math.min(w*1.2/840,h*.68/BH));world(c,w,h,s,0);
+ const k=Math.max(s*1.02,.56),y=h-Math.max(46*s,20),L=TOT*k;let x=(t*SP*k)%L-L;spots=[];
+ // start with the parade already on stage
+ x+=w*.08;while(x>-L)x-=L;
+ for(;x<w;x+=L){let q=x;for(const n of line){const sw=SPR[n].w*k;if(q<w&&q+sw>0){put(c,n,t,q,y,k);spots.push([q,q+sw,y-SPR[n].h*k,y,n])}q+=sw+GAP*k}}
+ for(const b of bits){const yy=((b.y+t*b.v)%1)*h,xx=b.x*w+Math.sin(t*1.3+b.p)*14,r=Math.max(4,6*s*1.3);c.fillStyle=b.c;c.fillRect(xx,yy,r,r*Math.abs(Math.cos(t*2+b.p))+1.5)}};
+const walk=(cv,t)=>{const z=fit(cv);if(!z)return;const[c,w,h]=z,n=cv.dataset.walk,S=SPR[n],sm='small'in cv.dataset;
+ const k=Math.min(h*(sm?.86:.84)/S.h,w*.8/S.w,1.05),s=Math.max(sm?h/620:h/560,w/BW);world(c,w,h,s,t*SP*k+(sm?420:0)*s);put(c,n,t,(w-S.w*k)/2,h-(sm?12:22),k)};
+hero.onclick=e=>{if(!going){going=true;lab();return}const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=spots.find(q=>x>q[0]&&x<q[1]&&y>q[2]&&y<q[3]);if(s)location.hash=acts.find(a=>a[2]===s[4])[0]};
+hero.onmousemove=e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;hero.style.cursor=spots.some(q=>x>q[0]&&x<q[1]&&y>q[2]&&y<q[3])?'pointer':'default'};
+
+const seen=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);dirty=true});
+io.observe(hero);document.querySelectorAll('[data-walk]').forEach(e=>io.observe(e));
+let going=!matchMedia('(prefers-reduced-motion:reduce)').matches,clock=3.2,last=0;const run=$('run'),lab=()=>run.textContent=going?'Pause the parade':'Start the parade';lab();
+run.onclick=()=>{going=!going;lab()};
+const tick=ms=>{const d=Math.min(.1,(ms-last)/1000);last=ms;if(going)clock+=d;if(going||dirty){dirty=false;for(const e of seen)e===hero?parade(clock):walk(e,clock)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+addEventListener('resize',()=>dirty=true);
+
+// pages
+const views=[...document.querySelectorAll('[data-v]')];
+const show=()=>{const h=location.hash.slice(1),v=views.some(e=>e.dataset.v===h)?h:'home';views.forEach(e=>e.hidden=e.dataset.v!==v);const top=acts.some(a=>a[0]===v)?'offerings':v;document.querySelectorAll('nav div a').forEach(a=>a.hash==='#'+top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);dirty=true};
+addEventListener('hashchange',show);show();
+const au=new Audio('assets/march.mp3'),b=$('play');au.preload='none';const al=()=>b.textContent=au.paused?'Play the parade march':'Pause the march';au.onplay=au.onpause=au.onended=al;b.onclick=()=>au.paused?au.play().catch(al):au.pause();
+}
+</script>
+</body>
+</html>
